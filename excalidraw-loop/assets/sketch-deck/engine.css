@@ -1,0 +1,103 @@
+/* Sketch deck engine — Excalidraw hand-drawn slides. Rebuilt by scripts/deck.py; put deck-specific CSS in your own <style>. */
+:root{
+  --paper:#fdfcf7;--desk:#ecebe6;
+  --ink:#1e1e1e;--ink2:#343a40;--gray:#868e96;--faint:#ced4da;
+  --orange:#f08c00;--violet:#6741d9;--red:#e03131;--green:#2f9e44;--blue:#1971c2;
+  --yellow:#ffec99;--peach:#ffd8a8;--lilac:#d0bfff;--sky:#a5d8ff;--mint:#b2f2bb;--pink:#ffc9c9;
+  --hand:"Segoe Print","Excalifont","KaiTi","STKaiti","Kaiti SC","Notebook Kai","Xiaolai",cursive;
+  --k:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--desk);color:var(--ink2);font:26px/1.45 var(--hand);overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,li,figure,blockquote{margin:0;padding:0;font-weight:normal}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue)}
+
+/* stage */
+.deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--k));transform-origin:50% 50%}
+.slide{position:absolute;inset:0;width:1280px;height:720px;padding:60px 80px 56px;background:var(--paper);overflow:hidden;isolation:isolate;visibility:hidden;pointer-events:none;box-shadow:0 18px 50px rgba(30,30,30,.12)}
+.slide.on{visibility:visible;pointer-events:auto}
+.slide{background-image:linear-gradient(#78808a0a 1px,transparent 1px),linear-gradient(90deg,#78808a0a 1px,transparent 1px);background-size:32px 32px}
+.slide[data-paper=plain]{background-image:none}
+.slide>.notes,aside.notes{display:none!important}
+.sk-layer{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:visible;pointer-events:none;z-index:0}
+.sk-folio{position:absolute;right:44px;bottom:26px;font-size:17px;color:var(--gray);letter-spacing:.06em}
+.slide[data-folio=none] .sk-folio{display:none}
+
+/* type scale */
+.hero{font-size:76px;line-height:1.12;color:var(--ink);letter-spacing:-.01em}
+.title{font-size:38px;line-height:1.22;color:var(--ink)}
+.h2{font-size:36px;line-height:1.25;color:var(--ink)}
+.lead{font-size:30px;line-height:1.45;color:var(--ink2)}
+.label{font-size:24px;line-height:1.3;color:var(--ink2)}
+.small{font-size:18px;line-height:1.4;color:var(--gray)}
+.huge{font-size:210px;line-height:.9;color:var(--orange);letter-spacing:-.03em}
+.src{position:absolute;left:80px;bottom:26px;font-size:16px;color:var(--gray)}
+.c-ink{color:var(--ink)}.c-gray{color:var(--gray)}.c-orange{color:var(--orange)}.c-violet{color:var(--violet)}
+.c-red{color:var(--red)}.c-green{color:var(--green)}.c-blue{color:var(--blue)}
+
+/* layout helpers */
+.abs{position:absolute}
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+.grow{flex:1}
+
+/* hand-drawn decorations: the engine draws a rough SVG inside each of these */
+.box,.oval,.note,.pill,.num,.ul,.circle,.mark,.ic{position:relative;isolation:isolate}
+.ul,.circle,.mark,.num{display:inline-block}
+.box{padding:18px 24px}
+.oval{display:flex;align-items:center;justify-content:center;flex-direction:column}
+.pill{display:inline-block;padding:4px 18px;font-size:22px}
+.note{padding:22px 26px;width:260px;min-height:180px;color:var(--ink);font-size:25px;line-height:1.4;transform:rotate(var(--tilt,-2deg))}
+.num{width:46px;height:46px;line-height:46px;text-align:center;font-size:26px;color:var(--ink)}
+.ic{display:inline-block;width:var(--s,64px);height:var(--s,64px);flex:none;color:var(--ink2);vertical-align:middle}
+.ic[data-lib]{height:auto}
+.sk-deco{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:-1}
+.ic>.sk-deco{position:static;display:block;width:100%;height:auto;z-index:auto}
+.link{display:none}
+.link-label{position:absolute;font-size:21px;line-height:1.2;white-space:nowrap;transform:translate(-50%,-50%);padding:0 6px;background:var(--paper);z-index:1}
+svg.sk{overflow:visible;display:block}
+svg.sk text{font-family:var(--hand)}
+svg.sk text:not([fill]){fill:currentColor}
+svg.sk [data-sk-src]{visibility:hidden}
+
+/* steps & draw-in */
+.sk-hide{visibility:hidden!important}
+[data-move-step]{translate:var(--sk-x,0px) var(--sk-y,0px)}
+[data-move-step].sk-moving{transition:translate .55s ease-in-out}
+@media print{[data-move-step]{translate:none!important}}
+.sk-enter .sk-p,.sk-in .sk-p,.sk-in.sk-p{stroke-dasharray:1;stroke-dashoffset:1;animation:sk-draw var(--sk-dur,.7s) cubic-bezier(.3,.7,.4,1) forwards}
+.sk-in:not(g):not(path){animation:sk-fade .45s ease-out both}
+@keyframes sk-draw{to{stroke-dashoffset:0}}
+@keyframes sk-fade{from{opacity:0;transform:translateY(8px)}}
+
+/* chrome */
+.sk-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:6px 10px;border-radius:14px;background:rgba(255,253,248,.94);box-shadow:0 4px 18px rgba(0,0,0,.12);font-size:18px;z-index:20;transition:opacity .25s;opacity:0}
+.sk-bar.show,.sk-bar:focus-within,body.overview .sk-bar{opacity:1}
+.sk-bar button{border:0;background:none;padding:4px 10px;border-radius:8px}
+.sk-bar button:hover,.sk-bar button[aria-pressed=true]{background:#f1f3f5}
+.sk-bar .count{min-width:64px;text-align:center;color:var(--gray)}
+.sk-notes{position:fixed;left:0;right:0;bottom:0;max-height:32vh;overflow:auto;padding:16px 28px 64px;background:rgba(255,253,248,.97);border-top:2px dashed var(--faint);font-size:20px;z-index:15;display:none}
+body.notes-open .sk-notes{display:block}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* overview */
+body.overview{overflow:auto}
+body.overview .deck{position:static;transform:none;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,282px);gap:22px;justify-content:center;padding:30px 20px 90px}
+body.overview .slide{visibility:visible;pointer-events:auto;position:relative;zoom:.22;cursor:pointer}
+body.overview .slide.on{outline:12px solid var(--orange)}
+body.overview .sk-hide{visibility:visible!important}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .deck{position:static;transform:none;width:1280px;height:auto}
+  .slide{position:relative;visibility:visible!important;box-shadow:none;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sk-hide{visibility:visible!important}
+  .sk-bar,.sk-notes{display:none!important}
+  *{animation:none!important}
+}

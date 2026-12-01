@@ -1,0 +1,4 @@
+playwright>=1.44,<2
+Pillow>=9
+fonttools[woff]>=4.40
+filelock>=3.12
