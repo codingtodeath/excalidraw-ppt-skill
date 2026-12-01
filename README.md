@@ -5,10 +5,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://115.159.207.133/slidework/">打开在线工作台 ↗</a></strong>
-  &nbsp;·&nbsp; <a href="https://115.159.207.133/slidework/examples/library-reservations.html">播放示例</a>
-  &nbsp;·&nbsp; <a href="#-本地安装">本地安装</a>
-  &nbsp;·&nbsp; <a href="excalidraw-ppt-skill/references/libraries.md">素材索引</a>
+  <strong><a href="https://115.159.207.133/slidework/">在线体验</a></strong>
 </p>
 
 一个用 Excalidraw 制作手绘风格演示的 skill。
