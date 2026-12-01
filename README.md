@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://115.159.207.133/slidework/">在线体验</a></strong>
+  <strong><a href="https://115.159.207.133/slidework/">✨ 在线体验</a></strong>
 </p>
 
 一个用 Excalidraw 制作手绘风格演示的 skill。
