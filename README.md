@@ -14,6 +14,8 @@
 
 [![图书馆预约手绘演示预览](docs/preview.gif)](https://115.159.207.133/slidework/examples/library-reservations.html#3)
 
+[▶ 播放完整示例《图书馆预约试读》](https://115.159.207.133/slidework/examples/library-reservations.html)
+
 ## 🔧 本地安装
 
 1. 把仓库里的 `excalidraw-ppt-skill/` 子目录复制到 agent 的 skills 目录。Codex 可放在 `~/.agents/skills/excalidraw-ppt-skill/`。
