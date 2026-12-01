@@ -1,6 +1,6 @@
 interface:
   display_name: "Excalidraw 手写图与演示"
   short_description: "用原生手绘线条和社区素材画图、制作网页演示，通过预览多轮微调"
-  default_prompt: "使用 $excalidraw-loop 按我的需求制作或修改手绘图、HTML 演示，查看预览后再调整。"
+  default_prompt: "使用 $excalidraw-ppt-skill 按我的需求制作或修改手绘图、HTML 演示，查看预览后再调整。"
 policy:
   allow_implicit_invocation: true

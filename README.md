@@ -1,17 +1,27 @@
-# Excalidraw 手绘图与演示
+# Excalidraw PPT Skill · 手绘演示与笔记
 
-**[在线体验手绘演示工作台](https://115.159.207.133/slidework/)**（需要访问密码）。输入需求、上传参考资料，即可生成、预览和下载 HTML 演示，也可以在网页里拖动部件、改字或调整字号。
+**[打开在线工作台，直接体验 ↗](https://115.159.207.133/slidework/)**　·　[播放 12 页手绘示例](https://115.159.207.133/slidework/examples/library-reservations.html)　·　[本地安装](#本地安装)
 
-Excalidraw Loop 让 Codex 等 AI 助手用自然语言制作和修改两种作品。单幅图保存为可编辑的 `.excalidraw`，适合画流程、机制和反馈路径。组会、课堂和工作汇报可做成单文件 HTML 演示，用方向键逐步展示对象移动、条件变化和结果对照。
+把组会记录、课程提纲或项目进展交给 AI 助手，告诉它这次想讲清什么。它可以画一张能继续编辑的 Excalidraw 图，也可以做一份带分步动画的 HTML 演示。下一轮直接说“保留右边的结果图，把左边的采样流程展开”，就能接着改。
 
-## 看一个例子
+[![图书馆预约示例：先对照预约入口的新旧位置，再看便签移入优先处理区域。点击播放完整演示。](docs/preview.gif)](https://115.159.207.133/slidework/examples/library-reservations.html#3)
 
-图书馆预约示例有 12 页。第 3、4 页用两种人物姿态表现读者找到入口和遇到困难，第 9 页用移动的便签讲解优先级。下载 HTML 后用浏览器打开，按 → 前进，按 O 看总览。[下载公开示例](https://raw.githubusercontent.com/codingtodeath/excalidraw-ppt-skill/main/excalidraw-loop/assets/library-reservations.html)
+*上图节选自公开示例「图书馆预约试读」。打开完整演示后，按 → 看下一步，按 O 看总览。* [下载示例 HTML](https://raw.githubusercontent.com/codingtodeath/excalidraw-ppt-skill/main/excalidraw-ppt-skill/assets/library-reservations.html)
 
-## 在自己的 agent 中使用
+## 可以做什么
 
-1. 下载或克隆本仓库，将整个 `excalidraw-loop/` 子目录复制到 agent 的 skills 目录。Codex 可放在 `~/.agents/skills/excalidraw-loop/`。
-2. 按技能说明的“初次准备”安装 Python 依赖和 Chromium。制作原生 Excalidraw 图时，还需准备 Node.js 渲染器。[安装与使用说明](excalidraw-loop/SKILL.md#初次准备)
-3. 打开新会话，给出场景、听众和要讲清的问题。后续直接描述想改的部分即可，例如“把两种方法的采样方式写到流程图上，右边的结果图沿用上一版”。
+| 你要讲的内容 | 适合的交付物 |
+| --- | --- |
+| 组会里比较两种方法，指出采样步骤从哪里开始不同 | **手绘图** · 交付可编辑的 `.excalidraw` 和 PNG 预览，可继续移动节点、改字或补箭头 |
+| 课上请学生先判断二分查找该保留哪一半，再揭示答案 | **HTML 演示** · 将提问、圈中点和标出保留区间分步播放，下载后可离线打开 |
+| 汇报计划与实际进度，讨论需要协调的事项 | **HTML 演示** · 用一张对照表讲清差异；在线工作台也能拖动部件、调整文字和字号 |
 
-随包包含 20 个社区库、796 项素材。人物、文档和设备按对象选取，文字、数据和箭头可根据本次内容单独绘制。[素材目录与来源](excalidraw-loop/references/libraries.md)
+## 本地安装
+
+1. 下载或克隆仓库，把其中的 `excalidraw-ppt-skill/` **子目录**放入 agent 的 skills 目录。Codex 可使用 `~/.agents/skills/excalidraw-ppt-skill/`。打开该目录，应能直接看到 `SKILL.md`。
+2. 按 [初次准备](excalidraw-ppt-skill/SKILL.md#初次准备) 安装 Python 依赖和 Chromium。生成原生 Excalidraw 图还需要 Node.js 渲染器。
+3. 打开新会话，输入下面这样的需求。
+
+> 用 $excalidraw-ppt-skill 把这份实验记录做成组会演示。先画出两种方法共有的步骤，再分步揭示采样方式的差异。一页放两组结果，方便大家对照。
+
+随包附有 **20 个社区库、796 项素材**。可以拿摊手的小人表现读者的困惑，用一叠文档表现交接，再把这次特有的箭头、标签和数据单独画出来。[按对象挑选素材](excalidraw-ppt-skill/references/libraries.md) · [查看演示指南](excalidraw-ppt-skill/references/html-decks.md)

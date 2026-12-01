@@ -1,5 +1,5 @@
 ---
-name: excalidraw-loop
+name: excalidraw-ppt-skill
 description: 创建和多轮修改原生 .excalidraw 手写图与单文件 HTML 演示。适用于需要可编辑插图、手绘流程图、科研组会或工作汇报的任务，能按自然语言局部调整并实际查看渲染结果。
 ---
 

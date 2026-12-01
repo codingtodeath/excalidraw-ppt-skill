@@ -1,3 +1,3 @@
 # Preserve the published asset checksums on Windows and Unix checkouts.
-excalidraw-loop/assets/community/*.excalidrawlib -text
-excalidraw-loop/assets/library-reservations.html -text
+excalidraw-ppt-skill/assets/community/*.excalidrawlib -text
+excalidraw-ppt-skill/assets/library-reservations.html -text
